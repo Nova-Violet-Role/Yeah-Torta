@@ -106,7 +106,7 @@ This document is deliberately short. A longer one would not make anyone kinder.
 
 <!-- TAGS:BEGIN generated from .github/tags.txt -- do not hand-edit -->
 **Topics** ·
-#CodeOfConduct #Community #NonProfit #Inclusive #Dns #DnsPrivacy #Dnscrypt #Doh #Android #Rust #Kotlin #Slint #Adblock #Blocklist #DnsServer #Privacy #Cdn #FormalVerification #Lean4 #Vpn #NoRoot #Uniffi #DnsResolver #AndroidApp #Odoh #Dnssec #Dns64 #Svcb #Homograph #Rebind #Warden #LocalCdn #ContentAddressed #DnsFiltering #NetworkSecurity #VpnService #Tun #PostQuantum #OpenSource #Agpl #Eupl #Alpha #PreRelease 
+#CodeOfConduct #Community #NonProfit #Inclusive #DnsFiltering #Dnssec #FormalVerification #Rust #Eupl #ContentAddressed #Odoh #Cdn #Android #Agpl #LocalCdn #AndroidApp #Privacy #Doh #OpenSource #Warden #DnsResolver #DnsServer #Dnscrypt #PostQuantum #Rebind #Uniffi #Blocklist #DnsPrivacy #Tun #Homograph #NoRoot #Adblock #Dns #VpnService #Svcb #Vpn #Slint #PreRelease #NetworkSecurity #Dns64 #Lean4 #Kotlin #Alpha 
 
 <sub>*Generated from [`.github/tags.txt`](.github/tags.txt) by the Meta Hashtag Manager — every tag names something present in this tree, and the check that proves it fails on a tag that names nothing.*</sub>
 <!-- TAGS:END -->

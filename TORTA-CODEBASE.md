@@ -198,7 +198,7 @@ can never be misattributed.
 
 <!-- TAGS:BEGIN generated from .github/tags.txt -- do not hand-edit -->
 **Topics** ·
-#Codebase #Architecture #Codemap #Documentation #Forwarder #CongestionControl #Dns #DnsPrivacy #Dnscrypt #Doh #Android #Rust #Kotlin #Slint #Adblock #Blocklist #DnsServer #Privacy #Cdn #FormalVerification #Lean4 #Vpn #NoRoot #Uniffi #DnsResolver #AndroidApp #Odoh #Dnssec #Dns64 #Svcb #Homograph #Rebind #Warden #LocalCdn #ContentAddressed #DnsFiltering #NetworkSecurity #VpnService #Tun #PostQuantum #OpenSource #Agpl #Eupl #Alpha #PreRelease 
+#Codebase #Architecture #Codemap #Documentation #Forwarder #CongestionControl #DnsFiltering #Dnssec #FormalVerification #Rust #Eupl #ContentAddressed #Odoh #Cdn #Android #Agpl #LocalCdn #AndroidApp #Privacy #Doh #OpenSource #Warden #DnsResolver #DnsServer #Dnscrypt #PostQuantum #Rebind #Uniffi #Blocklist #DnsPrivacy #Tun #Homograph #NoRoot #Adblock #Dns #VpnService #Svcb #Vpn #Slint #PreRelease #NetworkSecurity #Dns64 #Lean4 #Kotlin #Alpha 
 
 <sub>*Generated from [`.github/tags.txt`](.github/tags.txt) by the Meta Hashtag Manager — every tag names something present in this tree, and the check that proves it fails on a tag that names nothing.*</sub>
 <!-- TAGS:END -->
