@@ -198,10 +198,29 @@ jobs:
             echo "_every engine module already has a tag._" >> "$GITHUB_STEP_SUMMARY"
           fi
 
+      # The rotation instrument must prove it can fail before it publishes.
+      - name: Rotation selftest
+        run: bash tools/readme/dorks.sh --selftest
+
       - name: Derive every copy from tags.txt
         run: |
           set -euo pipefail
-          mapfile -t TAGS < /tmp/signature.txt   # the UNLIMITED tier
+          # ROTATED, not re-emitted in file order. tools/readme/dorks.sh
+          # applies i -> (i*stride + offset) mod n with gcd(stride,n)=1,
+          # seeded by the UTC day, so the signature block differs from run
+          # to run while the SET is bit-for-bit the one validated above.
+          # A bijection cannot drop or duplicate a tag, which is why this
+          # is arithmetic and not `shuf`: a shuffle is unreproducible, so
+          # no drift check could tell a legitimate rotation from a
+          # corrupted block. This is the old forum signature technique:
+          # change the order so the crawler keeps re-reading the words.
+          mapfile -t TAGS < <(bash tools/readme/dorks.sh --order)   # UNLIMITED tier, rotated
+          mapfile -t TAGS_FILE < /tmp/signature.txt                  # file order, for archival copies
+          if [ "$(printf '%s\n' "${TAGS[@]}" | sort)" != "$(sort /tmp/signature.txt)" ]; then
+            echo "::error::the rotated order is not a permutation of [SIGNATURE] -- refusing to publish"
+            exit 1
+          fi
+          echo "rotation seed: $(bash tools/readme/dorks.sh --seed)   tags: ${#TAGS[@]}"
 
           # THE SIGNATURE BLOCK, WRITTEN INTO EVERY DOCUMENT.
           #
@@ -264,7 +283,11 @@ jobs:
           #    OpenAIRE index these and impose no 20-cap either.
           {
             echo "keywords:"
-            for t in "${TAGS[@]}"; do [ -n "$t" ] && echo "  - \"$t\""; done
+            # FILE ORDER, NOT THE ROTATION. CITATION.cff is archival
+          # metadata, ingested and cited. Rotating its keywords would
+          # churn a file whose value is stability, for zero discovery
+          # benefit. The rotation is for the blocks a reader sees.
+          for t in "${TAGS_FILE[@]}"; do [ -n "$t" ] && echo "  - \"$t\""; done
           } > /tmp/kw.yaml
           awk '
             /^keywords:/      { skip=1; while ((getline line < "/tmp/kw.yaml") > 0) print line; next }
