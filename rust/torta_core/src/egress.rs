@@ -101,7 +101,7 @@ pub(crate) fn record_dial(is_v6: bool, ok: bool) {
         // install pays the full cost, and the soak is what exposed it.
         // Routed through the PURE `bucket_step` so the shipped path and the proved model are the
         // same rule, not two copies that can drift.
-        let _ = V6_FAILS.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |f| {
+        let _ = V6_FAILS.try_update(Ordering::Relaxed, Ordering::Relaxed, |f| {
             Some(bucket_step(f, true))
         });
         // Progress towards lifting the latch. Only counts while the latch is actually set, so a
@@ -123,7 +123,7 @@ pub(crate) fn record_dial(is_v6: bool, ok: bool) {
         // would pile up thousands of failures and a recovered network could never empty it, which
         // is "suppressed forever" wearing a different hat.
         let f = V6_FAILS
-            .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |f| {
+            .try_update(Ordering::Relaxed, Ordering::Relaxed, |f| {
                 Some(bucket_step(f, false))
             })
             .map(|prev| bucket_step(prev, false))
