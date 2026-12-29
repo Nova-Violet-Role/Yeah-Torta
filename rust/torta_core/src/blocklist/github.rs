@@ -332,10 +332,7 @@ fn validate_host(h: &str) -> bool {
     }
     // The final label must not be all-numeric (defends against an IPv4 literal scored as a "domain").
     let last = labels[labels.len() - 1];
-    if last.bytes().all(|c| c.is_ascii_digit()) {
-        return false;
-    }
-    true
+    !last.bytes().all(|c| c.is_ascii_digit())
 }
 
 /// Parse a candidate list's raw bytes into the set of valid, lowercased, deduped hosts + the count of

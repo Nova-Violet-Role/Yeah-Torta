@@ -921,8 +921,8 @@ impl TortaScheduler {
             // Scan pass 2 (only if pass 1 found nothing): fattest regardless of droppability.
             let mut pick: Option<(usize, i64, usize, i64)> = None; // (tin, key, len, head_ms)
             for droppable_only in [true, false] {
-                for tin in 0..TIN_COUNT {
-                    for bucket in &self.tin_buckets[tin] {
+                for (tin, buckets) in self.tin_buckets.iter().enumerate() {
+                    for bucket in buckets {
                         for (key, flow) in bucket {
                             let Some(head) = flow.queue.front() else {
                                 continue;

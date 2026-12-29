@@ -175,6 +175,10 @@ impl WarmUpTarget {
 /// address before returning bytes), so a rung that answers WRONG bytes is a failed rung, and the
 /// ladder correctly tries the next host for the REAL pinned content. Pure combinator (no sockets):
 /// unit-testable with a closure, exactly the [`warm_up`] fetch-shape one level down.
+// The unit error is the exhaustion signal itself: every rung failed, and
+// the caller counts it as the batch's `failed`. There is no error payload
+// to carry, because a rung's own failure reason never leaves the ladder.
+#[allow(clippy::result_unit_err)]
 pub async fn fetch_via_ladder<'t, F, Fut>(
     target: &'t WarmUpTarget,
     hash: ContentHash,

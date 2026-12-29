@@ -72,11 +72,10 @@ pub(crate) const MAX_ECHO_PAYLOAD: usize = 1500;
 /// the kind of bug that only ever shows up against one particular `ping -s`.
 pub(crate) fn icmp_checksum(msg: &[u8]) -> u16 {
     let mut sum: u32 = 0;
-    let mut chunks = msg.chunks_exact(2);
-    for c in &mut chunks {
-        sum += u32::from(u16::from_be_bytes([c[0], c[1]]));
+    let (chunks, remainder) = msg.as_chunks::<2>();
+    for c in chunks {
+        sum += u32::from(u16::from_be_bytes(*c));
     }
-    let remainder = chunks.remainder();
     if !remainder.is_empty() {
         let tail = remainder[0];
         sum += u32::from(u16::from_be_bytes([tail, 0]));
