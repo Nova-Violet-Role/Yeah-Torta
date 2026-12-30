@@ -70,7 +70,7 @@ Each pillar is a distinct guarantee with its own code, its own counters and its 
 The last thing between a packet and the network. Warden holds numbered rules (`block_dns_bypass`, hardcoded-resolver denial, port policy) and decides whether a *connection* — not just a name — is allowed to exist. It is the pillar that catches an app trying to talk to `8.8.8.8:53` directly, having never asked us to resolve anything.
 
 ### 2. 🌌 CENTAURI — the offline CDN
-`rust/torta_core/src/mirror/` · 24,407 lines · `#[cfg(feature = "mirror")]`
+`rust/torta_core/src/mirror/` · 24,411 lines · `#[cfg(feature = "mirror")]`
 
 A Decentraleyes/LocalCDN idea taken further: a **content-addressed, signature-verified local mirror**. Common CDN assets (jQuery and friends) are fetched **at most once**, hash-verified against a minisign-signed catalog, and served from a loopback server afterwards. The upstream CDN sees one request ever, instead of one per site you visit.
 
@@ -109,7 +109,7 @@ Blocklists, homograph detection, rebind protection and the DoH-bypass sinkhole. 
 > The `doh-bypass` label exists because of a measurement that invalidated everything else: a fully-rendered browser page produced **zero** ledger rows. The browser had resolved its own DoH endpoint once and tunnelled every subsequent lookup to Cloudflare, blinding all nine pillars at once. Sinkholing the bootstrap apexes is what restored visibility — the ledger now shows `brave.cloudflare-dns.com … REJECT … doh-bypass`.
 
 ### 9. 🌐 NETSTACK FORWARDER — the tun datapath
-`rust/torta_core/src/forwarder/` · 3,686 lines
+`rust/torta_core/src/forwarder/` · 3,685 lines
 
 The userspace network stack behind the VPN interface: TCP/UDP forwarding, SNI inspection, and the hairpin that lets a cloaked CDN host reach the local mirror. No root, no kernel module.
 
